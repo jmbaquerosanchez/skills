@@ -4,7 +4,7 @@ A flow kit for Claude Code that takes a project's tickets to a reviewed PR from 
 
 ## Status
 
-Untested in real use: `jmb-setup` has passed rehearsals on a copy of a project, but no real batch of tickets has gone through the kit yet. I built it mainly for my own use, and it makes no promise of stability: skill names and files may change. `skills-lock.json` pins the commit a project installed, so each project decides when to update. Issues are open to everyone; pull requests, to collaborators only.
+I built it mainly for my own use, and it makes no promise of stability: skill names and files may change. `skills-lock.json` pins the commit a project installed, so each project decides when to update. Issues are open to everyone; pull requests, to collaborators only.
 
 ## What it carries
 
