@@ -148,8 +148,12 @@ _Avoid_: plan, roadmap
 The comment where a map ticket leaves its answer, which prevails over the rest of its discussion.
 _Avoid_: answer, decision comment
 
+**Draft resolution**:
+A resolution comment the maintainer has not confirmed yet, marked as a draft. Its ticket stays open and claimed until the resolution is recorded, so no consumer reads it.
+_Avoid_: pending resolution, which clashes with Pending review; proposal
+
 **Resolution review**:
-The optional review of a resolution comment before it is recorded, by a fresh-context subagent at the maintainer's request. It is not part of the flow and leaves no comment.
+The optional review of a draft resolution, by a fresh-context subagent at the maintainer's request. It is not part of the flow; its report rides in the draft and leaves it when the resolution is recorded.
 _Avoid_: review alone, which is `jmb-review-pr`'s
 
 ### Building the kit
