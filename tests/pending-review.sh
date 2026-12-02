@@ -111,6 +111,25 @@ No findings.
 No findings.
 
 Standards: none. Spec: none.'
+# A review that ends with its fact check block, as protocol.md now has it: the
+# block comes after the summary line and carries headings of its own.
+REVIEW_C='Review of `21-topic` (PR #42, ticket #21) against `origin/main`: merge-base `aaa1111`, commits `aaa1111..ddd4444` (6). Two axes with `jmb-review-pr` (sonnet), at the maintainer'"'"'s request.
+
+## Standards
+
+- **judgement call** `skills/x/SKILL.md:9`: possible Duplicated Code.
+
+## Spec
+
+- `skills/x/SKILL.md:3`: the parameter the spec documents is missing.
+- `skills/x/SKILL.md:5`: the step looks reordered. No defect: the ticket asks for it.
+
+Standards: 1 finding (judgement call). Spec: 1 finding (1 more declared no defect), missing parameter.
+
+## Fact check
+
+- **Spec: missing parameter** → before the branch: `git show aaa1111:skills/x/SKILL.md` already lacks it.
+- **Spec: reordered step** → no defect: "No defect: the ticket asks for it".'
 FIXES='## Fixes after review
 
 On the review of `bbb2222`: commits `bbb2222..ccc3333` (2), CI green on `ccc3333`. `origin/main` has not moved.
@@ -142,6 +161,10 @@ comments "$REVIEW_A" "$FIXES" "$REVIEW_B" "$FIXES"
 none "reviews and fixes alternating, the last review answered"
 comments "$REVIEW_A" "$FIXES" "$REVIEW_B" "$PERSON" "$FIXES" "$REVIEW_A" "$BOT"
 pending "$REVIEW_A" "reviews and fixes alternating, the last review not answered"
+comments "$PERSON" "$REVIEW_C" "$BOT"
+pending "$REVIEW_C" "a review that ends with its fact check block, whole on stdout"
+comments "$REVIEW_C" "$FIXES"
+none "a review with a fact check block, answered by its fixes"
 
 # The prefixes count at the start of the body only, letter by letter.
 comments "As the comment starting with Review of \`21-topic\` says, this is fine."

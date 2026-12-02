@@ -110,11 +110,19 @@ The flow's only review: `jmb-review-pr` on a ready PR, at the maintainer's reque
 One item of a review report or of a resolution review.
 _Avoid_: issue, comment, remark
 
+**Judgement call**:
+A finding the review marks as a heuristic rather than a breach: a baseline smell, or a documented standard that leaves room for interpretation. The other mark is hard.
+_Avoid_: nit, suggestion
+
+**Fact check**:
+The block of the review comment where `jmb-review-pr` notes what it found when it checked each finding against the code.
+_Avoid_: verification, orchestrator notes
+
 **Fixes comment**:
 The comment `jmb-implement-ticket` posts on the PR after addressing a review: one outcome per finding.
 
 **Outcome**:
-What a finding ends as: fixed, no change (with an argument), or out of scope (named, with whose it is).
+What a finding ends as: fixed, no change (with an argument), rebutted (with proof that it is false), or out of scope (named, with whose it is).
 _Avoid_: resolution, verdict
 
 **Pending review**:

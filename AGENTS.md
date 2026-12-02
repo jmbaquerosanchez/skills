@@ -45,7 +45,7 @@ What every ticket meets even when it does not name it: `jmb-implement-ticket` co
 3. **Draft PR**, with title and body in the tracker's language and the title in conventional commit format. With an issue, the title ends in `(#<n>)` and the body carries `Closes #<n>`.
 4. **Green CI → the agent marks the PR ready.** It is the signal that it is the human's turn.
 5. **`/jmb-review-pr <n>` after the ready**, always at the human's request. It is the flow's only review, and it leaves its report as a comment on the PR.
-6. **The fixes, with `/jmb-implement-ticket <n>`**, which recognizes the pending review, gives each finding an outcome (fixed, no change with an argument, or out of scope) and returns the PR to ready with its fixes comment.
+6. **The fixes, with `/jmb-implement-ticket <n>`**, which recognizes the pending review, gives each finding an outcome (fixed, no change with an argument, rebutted with proof, or out of scope) and returns the PR to ready with its fixes comment.
 7. **Squash-merge, by the human.** The remote branch is deleted automatically on merge.
 
 A PR is one commit on `main` and a complete, verified change; an issue may need several.
