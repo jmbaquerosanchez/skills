@@ -46,6 +46,16 @@ Every finding was checked against `<head>`, and none needs a note.
 
 **The maintainer reaches the fixer by editing the posted review comment**, keeping its first line as it is. That body is what [pending-review.sh](pending-review.sh) prints to the fixer, so a remark written there arrives in parallel mode too, when `jmb-sync` relaunches it.
 
+### Held-back finding
+
+In a public repo, a security hole that is already in `main` stays out of the comment: step 6 of `jmb-review-pr` says which ones. In its place, under its axis's heading, goes this line, copied as is:
+
+```
+- **Security finding held back**: the hole is already in `main` and this repo is public. The maintainer has it whole.
+```
+
+The summary line counts it, and if it is the worst of its axis, says only that it is a security finding held back. The `## Fact check` block does not mention it, and its "none needs a note" line does not count it: any note goes in the terminal, with the finding.
+
 ## Fixes comment
 
 `jmb-implement-ticket` posts it on the same PR, right before returning it to ready. One entry per finding of every report in the review comment, those the fact check marks `no defect` included, in the review's order and under its same headings, so the two comments read side by side:

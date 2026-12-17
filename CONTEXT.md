@@ -114,6 +114,10 @@ _Avoid_: issue, comment, remark
 What an Adversarial finding names so that it can be checked: the input or state, and the wrong result it produces.
 _Avoid_: repro, scenario
 
+**Held-back finding**:
+A security finding that the review comment of a public repo announces without saying what it is, because the hole is already in `main`. The maintainer gets it whole in the terminal.
+_Avoid_: redacted, hidden
+
 **Judgement call**:
 A finding the review marks as a heuristic rather than a breach: a baseline smell, or a documented standard that leaves room for interpretation. The other mark is hard.
 _Avoid_: nit, suggestion
