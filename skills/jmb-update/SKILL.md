@@ -66,7 +66,7 @@ Two values run through the steps, and they go **literal** in each command, becau
    Done when the removed skills are named, or there are none, and every open PR has its line, "nothing" included.
 7. **Commit and PR**, as the "Sequential flow" section of AGENTS.md says, in the tracker's language.
    - `git status --porcelain` shows only what `npx skills` and `jmb-setup` changed. `git add` it by name, and commit. The message tells what changes **for this project**, between which commits of the kit, and what the diff does not show, such as a merge setting changed on GitHub.
-   - `git push -u origin HEAD` and `gh pr create --draft`, titled `chore: update the kit to <short>`, the head of `<clone>` as step 4 left it. The body closes no issue, and carries what step 8 reports besides the PR itself, so that a later session finds it there.
+   - `git push -u origin HEAD` and `gh pr create --draft`, titled `chore: update the kit to <short>`, the head of `<clone>` as step 4 left it; if the branch already has an open PR, `gh pr edit` brings that one's title and body up to date instead. The body closes no issue, and carries what step 8 reports besides the PR itself, so that a later session finds it there.
    - `gh pr checks --watch`. Green, `gh pr ready`. Red, fix it on the branch, leaving the installed skills as they came, and push, twice at most; on the third red, leave the PR in draft.
 
    Done when the PR is ready with green CI, or in draft after the third red.
