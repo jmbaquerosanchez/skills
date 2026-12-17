@@ -18,7 +18,7 @@ One reviewer tries to **break** what the current branch changes, and you check e
    ```
 
    A fixed point that does not resolve or an empty diff stops here, not inside the subagent. What is under review is what is committed: if `git status --porcelain` shows anything, say that it stays out. Done when both commands give something.
-2. **The reviewer.** One `general-purpose` subagent with a fresh context window, `model: "sonnet"`. Its prompt is [BRIEF.md](BRIEF.md) whole, since the subagent has no other way to see it, and after it:
+2. **The reviewer.** One `general-purpose` subagent with a fresh context window, on your own model (no `model` override): step 3 can discard a false finding, but nothing recovers a bug the reviewer missed. Its prompt is [BRIEF.md](BRIEF.md) whole, since the subagent has no other way to see it, and after it:
    - The two commands of step 1, literal, and the rule that goes with them: every file is read as it is in `HEAD` (`git show HEAD:<path>`, `git grep -n <pattern> HEAD -- <path>`).
    - The report in the conversation's language per the "Languages" table of AGENTS.md, or the one you are speaking if there is no table.
 

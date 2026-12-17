@@ -9,7 +9,7 @@ The two comments with which the flow skills pass the baton on a PR: `jmb-review-
 `jmb-review-pr` posts it on the PR, with the form it shows in the terminal. References to files go as `path:line` in backticks, without a link: in a PR comment, relative links do not resolve.
 
 ```
-Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `<sha>`, commits `<merge-base>..<head>` (<k>). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (<sonnet | not run>), at the maintainer's request.
+Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `<sha>`, commits `<merge-base>..<head>` (<k>). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (<<model> | not run>), at the maintainer's request.
 
 ## Standards
 
@@ -30,7 +30,7 @@ Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `
 - **<Standards | Spec | Adversarial>: <finding gist>** → <false | before the branch | no defect | unmarked | trigger does not hold>: <proof or note>
 ```
 
-The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. The line also says which axes ran, each with its model.
+The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. The line also says which axes ran, each with its model: `<model>` is the short name of the session's, such as `opus`.
 
 **Adversarial is optional.** When it did not run, the first line says `Adversarial (not run)`, the `## Adversarial` section is left out, and the summary line ends with the literal `Adversarial: not run`, so that nobody reads it as an axis that found nothing.
 

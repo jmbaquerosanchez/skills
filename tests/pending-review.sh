@@ -132,7 +132,7 @@ Standards: 1 finding (judgement call). Spec: 1 finding (1 more declared no defec
 - **Spec: reordered step** → no defect: "No defect: the ticket asks for it".'
 # A review with the three axes: its first line says which ran and on what model,
 # and the Adversarial report goes after Spec.
-REVIEW_D='Review of `21-topic` (PR #42, ticket #21) against `origin/main`: merge-base `aaa1111`, commits `aaa1111..eee5555` (7). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (sonnet), at the maintainer'"'"'s request.
+REVIEW_D='Review of `21-topic` (PR #42, ticket #21) against `origin/main`: merge-base `aaa1111`, commits `aaa1111..eee5555` (7). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (opus), at the maintainer'"'"'s request.
 
 ## Standards
 
