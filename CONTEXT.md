@@ -11,7 +11,7 @@ The skills, the hook and the templates of this repo, installed together in a pro
 _Avoid_: toolkit, bundle
 
 **Own skill**:
-A skill written for the kit: `jmb-implement-ticket`, `jmb-implement-frontier`, `jmb-review-pr`, `jmb-sync` and `jmb-setup`.
+A skill written for the kit: `jmb-implement-ticket`, `jmb-implement-frontier`, `jmb-review-pr`, `jmb-sync`, `jmb-setup` and `jmb-update`.
 _Avoid_: custom skill, native skill
 
 **Copy**:
@@ -22,7 +22,7 @@ _Avoid_: vendored skill, fork, Matt skill
 Matt Pocock's repo, `mattpocock/skills`, where the copies come from.
 
 **Flow skills**:
-The four own skills that carry tickets: `jmb-implement-ticket`, `jmb-review-pr`, `jmb-sync` and `jmb-implement-frontier`. `jmb-setup` sets them up and is not one of them.
+The four own skills that carry tickets: `jmb-implement-ticket`, `jmb-review-pr`, `jmb-sync` and `jmb-implement-frontier`. `jmb-setup` sets them up and `jmb-update` brings the kit up to date; neither is one of them.
 
 **User preferences**:
 The personal instructions in `user/CLAUDE.md`, which `~/.claude/CLAUDE.md` imports in every session, and the `attribution` setting of `~/.claude/settings.json`. They are installed once per machine and are not part of the kit: the flow does not depend on them.
