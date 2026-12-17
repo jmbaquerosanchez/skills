@@ -30,7 +30,7 @@ Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `
 - **<Standards | Spec | Adversarial>: <finding gist>** → <false | before the branch | no defect | unmarked | trigger does not hold>: <proof or note>
 ```
 
-The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. The line also says which axes ran, each with its model: `<model>` is the short name of the session's, such as `opus`.
+The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. The line also says which axes ran, each with its model: `<model>` is the one passed to the subagent, the short name of the session's, such as `opus`.
 
 **Adversarial is optional.** When it did not run, the first line says `Adversarial (not run)`, the `## Adversarial` section is left out, and the summary line ends with the literal `Adversarial: not run`, so that nobody reads it as an axis that found nothing.
 
