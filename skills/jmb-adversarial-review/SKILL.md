@@ -12,7 +12,10 @@ One reviewer tries to **break** what the current branch changes, and you check e
 
 1. **The two ends.** Resolve each to a SHA, which goes literal in every command from here on: `HEAD` moves if somebody commits or switches branch in this checkout while the reviewer works.
    - `<head>`: `git rev-parse HEAD`.
-   - `<fixed point>`: the commit, branch or tag of the argument; without one, `git fetch origin` and `git merge-base <head> origin/main`.
+   - `<fixed point>`, after `git fetch origin`, with an argument or without one:
+     - no argument: `git merge-base <head> origin/main`;
+     - a branch: `git merge-base <head> <branch> origin/<branch>`, with only the one that exists if the other does not. Git takes the closer of the two: a local copy that is behind would blame the current branch for work already merged;
+     - a commit or a tag: `git merge-base <head> <argument>`.
 
    ```bash
    git diff <fixed point>...<head>          # the diff (three dots: against the merge-base)
