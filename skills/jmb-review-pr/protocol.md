@@ -9,7 +9,7 @@ The two comments with which the flow skills pass the baton on a PR: `jmb-review-
 `jmb-review-pr` posts it on the PR, with the form it shows in the terminal. References to files go as `path:line` in backticks, without a link: in a PR comment, relative links do not resolve.
 
 ```
-Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `<sha>`, commits `<merge-base>..<head>` (<k>). Two axes with `jmb-review-pr` (sonnet), at the maintainer's request.
+Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `<sha>`, commits `<merge-base>..<head>` (<k>). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (<sonnet | not run>), at the maintainer's request.
 
 ## Standards
 
@@ -19,16 +19,24 @@ Review of `<branch>` (PR #<pr>, ticket #<n>) against `origin/main`: merge-base `
 
 <Spec axis report>
 
+## Adversarial
+
+<Adversarial axis report>
+
 <summary line: findings per axis and the worst of each axis, leaving out those the fact check marks no defect and saying how many on each axis>
 
 ## Fact check
 
-- **<Standards | Spec>: <finding gist>** → <false | before the branch | no defect | unmarked>: <proof or note>
+- **<Standards | Spec | Adversarial>: <finding gist>** → <false | before the branch | no defect | unmarked | trigger does not hold>: <proof or note>
 ```
 
-The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. A summary line that leaves findings out says so on their axis: `Spec: 1 finding (1 more declared no defect)`.
+The first line carries the reviewed head, `<head>`, which the fixes comment cites as `<reviewed head>`. Without a ticket, the parenthesis stays as `(PR #<pr>)`. The line also says which axes ran, each with its model.
 
-The `## Fact check` block goes after the summary line, always: one line per finding that needs a note, in the review's order. The note of `false` is the `path:line` of the branch that shows it; that of `before the branch`, the `path:line` at the merge-base; that of `no defect`, the finding's own words in quotes; that of `unmarked`, the mark that fits. When no finding needs a note, the block's only line is:
+**Adversarial is optional.** When it did not run, the first line says `Adversarial (not run)`, the `## Adversarial` section is left out, and the summary line ends with the literal `Adversarial: not run`, so that nobody reads it as an axis that found nothing.
+
+A summary line that leaves findings out says so on their axis: `Spec: 1 finding (1 more declared no defect)`.
+
+The `## Fact check` block goes after the summary line, always: one line per finding that needs a note, in the review's order. The note of `false` is the `path:line` of the branch that shows it; that of `before the branch`, the `path:line` at the merge-base; that of `no defect`, the finding's own words in quotes; that of `unmarked`, the mark that fits; that of `trigger does not hold`, the `path:line` of the branch that stops the trigger, or that the finding names none. When no finding needs a note, the block's only line is:
 
 ```
 Every finding was checked against `<head>`, and none needs a note.
@@ -40,7 +48,7 @@ Every finding was checked against `<head>`, and none needs a note.
 
 ## Fixes comment
 
-`jmb-implement-ticket` posts it on the same PR, right before returning it to ready. One entry per finding of the two reports, those the fact check marks `no defect` included, in the review's order and under its same headings, so the two comments read side by side:
+`jmb-implement-ticket` posts it on the same PR, right before returning it to ready. One entry per finding of every report in the review comment, those the fact check marks `no defect` included, in the review's order and under its same headings, so the two comments read side by side:
 
 ```
 ## Fixes after review
@@ -58,10 +66,16 @@ On the review of `<reviewed head>`: commits `<reviewed head>..<new head>` (<k>),
 
 <one entry per Spec finding, with the same form>
 
+### Adversarial
+
+<one entry per Adversarial finding, with the same form>
+
 ### Also
 
 - `<sha>`: <what and why>
 ```
+
+`### Adversarial` goes only when the axis ran.
 
 ## Pending review
 

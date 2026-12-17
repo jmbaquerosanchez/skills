@@ -130,6 +130,44 @@ Standards: 1 finding (judgement call). Spec: 1 finding (1 more declared no defec
 
 - **Spec: missing parameter** → before the branch: `git show aaa1111:skills/x/SKILL.md` already lacks it.
 - **Spec: reordered step** → no defect: "No defect: the ticket asks for it".'
+# A review with the three axes: its first line says which ran and on what model,
+# and the Adversarial report goes after Spec.
+REVIEW_D='Review of `21-topic` (PR #42, ticket #21) against `origin/main`: merge-base `aaa1111`, commits `aaa1111..eee5555` (7). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (sonnet), at the maintainer'"'"'s request.
+
+## Standards
+
+No findings.
+
+## Spec
+
+No findings.
+
+## Adversarial
+
+- **The message goes out twice** (`skills/x/send.sh:12`): the script runs again after failing on line 20 → the reader gets it twice.
+- **An empty list stops the run** (`skills/x/send.sh:7`): a list with no lines → exit 1 with nothing sent.
+
+Standards: none. Spec: none. Adversarial: 2 findings, the repeated message.
+
+## Fact check
+
+- **Adversarial: an empty list stops the run** → trigger does not hold: `skills/x/send.sh:5` returns before that line.'
+# The same first line without the axis, which the summary line says too.
+REVIEW_E='Review of `21-topic` (PR #42, ticket #21) against `origin/main`: merge-base `aaa1111`, commits `aaa1111..fff6666` (8). Axes with `jmb-review-pr`: Standards (sonnet), Spec (sonnet), Adversarial (not run), at the maintainer'"'"'s request.
+
+## Standards
+
+No findings.
+
+## Spec
+
+No findings.
+
+Standards: none. Spec: none. Adversarial: not run
+
+## Fact check
+
+Every finding was checked against `fff6666`, and none needs a note.'
 FIXES='## Fixes after review
 
 On the review of `bbb2222`: commits `bbb2222..ccc3333` (2), CI green on `ccc3333`. `origin/main` has not moved.
@@ -165,6 +203,12 @@ comments "$PERSON" "$REVIEW_C" "$BOT"
 pending "$REVIEW_C" "a review that ends with its fact check block, whole on stdout"
 comments "$REVIEW_C" "$FIXES"
 none "a review with a fact check block, answered by its fixes"
+comments "$REVIEW_C" "$FIXES" "$REVIEW_D" "$PERSON"
+pending "$REVIEW_D" "a review with an Adversarial section, whole on stdout"
+comments "$REVIEW_D" "$FIXES"
+none "a review with an Adversarial section, answered by its fixes"
+comments "$REVIEW_E"
+pending "$REVIEW_E" "a review whose first line says that an axis did not run"
 
 # The prefixes count at the start of the body only, letter by letter.
 comments "As the comment starting with Review of \`21-topic\` says, this is fine."

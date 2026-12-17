@@ -8,9 +8,10 @@ I built it mainly for my own use, and it makes no promise of stability: skill na
 
 ## What it carries
 
-- **Six own skills**, in the order of the cycle:
+- **Seven own skills**, in the order of the cycle:
   - `jmb-implement-ticket` takes a ticket to a green PR, ready for review, and fixes its review afterwards.
   - `jmb-review-pr` reviews a PR and leaves its report on it.
+  - `jmb-adversarial-review` reviews a branch by trying to break it, in the terminal; `jmb-review-pr` can add the same review as a third axis.
   - `jmb-implement-frontier` launches a batch of tickets in parallel, each in its worktree and with its own PR.
   - `jmb-sync` brings what is running up to date after each merge.
   - `jmb-setup` sets the flow up in a project, or brings it up to date.
