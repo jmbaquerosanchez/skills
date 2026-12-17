@@ -38,7 +38,7 @@ Two values run through the steps, and they go **literal** in each command, becau
    - **There are commits**: tell the human, one line per change, what is new and what it means for this project: whether it arrives with the skills, `jmb-setup` will write it, or its message asks something more of the projects already set up.
    - **The comparison names a skill that no commit explains**: an earlier update was left halfway, which this one completes, or the skill was edited in this project, which the update overwrites only if the kit changed that skill too. Name it and ask before going on.
 
-   A lock written by `skills` before 1.9.0 has no commits: list them since the date of `git log -1 --format=%cI origin/main -- skills-lock.json` instead, and say that the list is approximate. Done when the human knows what is coming, or that nothing is.
+   A lock written by `skills` before 1.9.0 has no commits, and one that names a commit no longer in the kit makes `rev-list` fail with `bad object`. In both cases, list the commits since the date of `git log -1 --format=%cI origin/main -- skills-lock.json` instead, and say that the list is approximate. Done when the human knows what is coming, or that nothing is.
 3. **Branch.** `git checkout -b chore-update-kit-<short>`, in its own Bash call, with the first seven characters of the head of `<clone>`. Done when you are on it.
 4. **The command, for the human.** Hand it over ready to paste in a terminal, with the project's absolute path, and wait:
 
