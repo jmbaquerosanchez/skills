@@ -4,16 +4,17 @@ A flow kit for Claude Code that takes a project's tickets to a reviewed PR from 
 
 ## Status
 
-I built it mainly for my own use, and it makes no promise of stability: skill names and files may change. `skills-lock.json` pins the commit a project installed, so each project decides when to update. Issues are open to everyone; pull requests, to collaborators only.
+I built it mainly for my own use, and it makes no promise of stability: skill names and files may change. `skills-lock.json` pins the commit each skill was installed from, so each project decides when to update. Issues are open to everyone; pull requests, to collaborators only.
 
 ## What it carries
 
-- **Five own skills**, in the order of the cycle:
+- **Six own skills**, in the order of the cycle:
   - `jmb-implement-ticket` takes a ticket to a green PR, ready for review, and fixes its review afterwards.
   - `jmb-review-pr` reviews a PR and leaves its report on it.
   - `jmb-implement-frontier` launches a batch of tickets in parallel, each in its worktree and with its own PR.
   - `jmb-sync` brings what is running up to date after each merge.
   - `jmb-setup` sets the flow up in a project, or brings it up to date.
+  - `jmb-update` updates the kit in a project, `jmb-setup` included, and takes the update to a PR.
 - **The git hook**, inside `jmb-setup`: it blocks destructive commands and every commit or push that lands on `main`, which only advances through a squash-merge of a PR.
 - **Copies of [Matt Pocock's skills](https://github.com/mattpocock/skills)**, pinned to the commit the flow was built against; the own skills call them. [skills/UPSTREAM.md](skills/UPSTREAM.md) says which they are, the commit each one came from and what the kit changed in it.
 
@@ -39,7 +40,7 @@ Then, at the root of the project:
    npx skills add jmbaquerosanchez/skills -y
    ```
 
-   It installs every skill in `.agents/skills/`, with a symlink to each one in `.claude/skills/`, where Claude Code finds them, and records the commit in `skills-lock.json`. It goes without `-g` because the project's `.claude/settings.json` hooks the hook from the project's `.claude/skills/`, and `jmb-setup` stops if it is not there. And it is the whole kit, not a subset, because the own skills call the copies and read their files.
+   It installs every skill in `.agents/skills/`, with a symlink to each one in `.claude/skills/`, where Claude Code finds them, and records in `skills-lock.json` the commit each one came from: one per skill, which only moves when that skill changes. It goes without `-g` because the project's `.claude/settings.json` hooks the hook from the project's `.claude/skills/`, and `jmb-setup` stops if it is not there. And it is the whole kit, not a subset, because the own skills call the copies and read their files.
 
 2. **`/jmb-setup`**, in Claude Code. It explores the project, asks what it does not find and shows what it will write before writing it:
    - in `docs/agents/`, `flow.md`, with the project's data that the flow skills read (which tickets, the spec, the verification, the test seams), and `issue-tracker.md`, `triage-labels.md` and `domain.md`;
@@ -53,11 +54,18 @@ What the kit installs arrives in English. The project's "Languages" table govern
 
 ## Updating
 
+In Claude Code, on an up-to-date `main`, type `/jmb-update` or ask to update the kit. It says what is new, hands you the `npx skills` command to run, follows the new `/jmb-setup`, looks at which open PRs fall behind and leaves the update in a PR for you to merge. If you launch it again halfway, it continues from where it was.
+
+A project that does not have `jmb-update` yet gets it with that same command, on a branch:
+
 ```bash
-npx skills update -p
+git checkout -b chore-update-kit
+npx skills update -p -y --discover --source jmbaquerosanchez/skills
 ```
 
-Then run `/jmb-setup` again and take its diff to `main` through a PR. `update` brings the skills and the hook up to date, but not what `jmb-setup` wrote in the project's files: without rerunning it, the new skills read an old `docs/agents/`.
+Then, in a new session, `/jmb-update` recognizes the branch and does the rest. `--discover`, which `skills` 1.9.0 does not have yet, installs the skills that are new in the kit, and without `-y` the CLI asks about each skill that skills.sh flags, with "No" selected.
+
+The command alone is half an update: it brings the skills and the hook up to date, but not what `jmb-setup` wrote in the project's files, and the new skills would read an old `docs/agents/`.
 
 ## User preferences
 

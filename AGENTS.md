@@ -30,6 +30,7 @@ What every ticket meets even when it does not name it: `jmb-implement-ticket` co
 - Every change to a copy is noted in its row of `skills/UPSTREAM.md`.
 - A PR that changes a `jmb-setup` template reruns `jmb-setup` on this repo in the same PR, so that this AGENTS.md and `docs/agents/` do not fall behind.
 - A PR that changes what `jmb-setup` does carries its rehearsal (`jmb-setup` run on a throwaway copy of a project, with the same answers as the last rehearsal, compared with it), and tells the result without the values of the source project.
+- A PR that asks something of the projects already set up, beyond updating the skills and rerunning `jmb-setup`, says so in its commit message: it is what lands on `main`, and what `jmb-update` reads in each project.
 
 <!-- jmb-setup:start -->
 <!-- Written by jmb-setup, which on a rerun rewrites it whole and keeps the values of the "Languages" table and the rows the project has added to it. Everything else of the project goes outside these markers. -->
