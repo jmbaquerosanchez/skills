@@ -82,7 +82,7 @@ Two values run through the steps, and they go **literal** in each command, becau
 
 ## Picking it up
 
-An update branch is already there: one that a session left halfway, or one created by hand to install this skill. Switch to it if you are elsewhere, with a clean tree; **what is uncommitted on it is kept**, because it is what `npx skills` and `jmb-setup` wrote. Run the commands of step 2, whose installed commit is still the old one because it is read from `origin/main`, to know again what is new. Then the first case that matches:
+An update branch is already there: one that a session left halfway, or one created by hand to install this skill. If you are on another branch, switch to it with a clean tree; if something is uncommitted there, say what and stop, because the switch would fail or carry it into the update. **What is uncommitted on the update branch is kept**: it is what `npx skills` and `jmb-setup` wrote. Run the commands of step 2, whose installed commit is still the old one because it is read from `origin/main`, to know again what is new. Then the first case that matches:
 
 1. **Its PR is ready**: step 8.
 2. **Its PR is in draft**: step 6.
