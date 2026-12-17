@@ -28,7 +28,10 @@ What is specific to the project comes from `docs/agents/flow.md`: each § is one
 4. **Adversarial, or not.** The first case that matches:
    - **A spec PR**: the axis does not apply, since there is no behaviour to break. Do not offer it, and if the arguments ask for it, say so and go on with the other two.
    - **`adversarial` in the arguments**: it runs, without asking.
-   - **Neither**: ask one yes/no question, whether to add it, saying that it costs one more subagent, on the session's model.
+   - **Neither**: ask one yes/no question, whether to add it, saying that it costs one more subagent, on the session's model. Before asking, run `bash <this skill's base directory>/pending-review.sh <pr>`, because the fixer only sees the last review comment:
+     - exit `0`, and what it printed has an `## Adversarial` section: the question also says that the PR has Adversarial findings without an outcome, and that a review without the axis buries them;
+     - exit `2`, it could not answer: stop and say so;
+     - anything else: the question goes as it is.
 
    Done when you know whether it runs.
 5. **The axes.** Read [../jmb-code-review/SKILL.md](../jmb-code-review/SKILL.md) and, if Adversarial runs, [../jmb-adversarial-review/BRIEF.md](../jmb-adversarial-review/BRIEF.md) (installed with the kit: they are read, not edited or copied) and paste into each prompt what belongs to it, since the subagent has no other way to see it: Fowler's smell baseline and the Standards brief in one, the Spec brief in another, the whole of `BRIEF.md` in the third, each with its 400-word cap. One `general-purpose` subagent per axis, in parallel: Standards and Spec with `model: "sonnet"`; Adversarial with `model` set to the short name of the session's, such as `opus`, because the fact check can discard a false finding, but nothing recovers a bug the reviewer missed. Name it even though it is your own model: without `model`, a default subagent model configured in Claude Code would run instead, and the comment would name one that did not. In every prompt:
@@ -56,5 +59,5 @@ What is specific to the project comes from `docs/agents/flow.md`: each § is one
 
 ## Limits
 
-- **No state between reviews.** Relaunched on a PR already reviewed and fixed, it reviews the whole PR against the same merge-base and without passing the earlier comments to the axes: what was fixed disappears by itself, what was not reappears, and the earlier context would bias the reviewer toward confirming what it already saw. The human compares the two comments.
+- **No state between reviews.** Relaunched on a PR already reviewed and fixed, it reviews the whole PR against the same merge-base and without passing the earlier comments to the axes: what was fixed disappears by itself, what was not reappears if its axis runs again (step 4 warns when Adversarial has something to lose), and the earlier context would bias the reviewer toward confirming what it already saw. The human compares the two comments.
 - The fixes belong to `jmb-implement-ticket <n>`, which recognizes this comment and makes them on the branch. You fix nothing, push nothing and merge nothing.
