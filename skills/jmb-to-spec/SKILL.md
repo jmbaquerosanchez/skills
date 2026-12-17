@@ -98,7 +98,7 @@ The spec reaches `main` through a PR of its own, a flow PR like any other (the "
 
 1. `git checkout -b <map>-<slug>` with a map, `docs-<slug>` without one, in its own Bash call.
 2. `git add` the spec file by name, alone; commit with the why: the map, or the conversation, that the spec synthesizes.
-3. `git push -u origin HEAD` and `gh pr create --draft`. With a map, the title is `docs: <what it specifies> (#<map>)` and the body carries `Closes #<map>`, so the map closes on merge; without one, the title ends at the gist and the body closes nothing.
+3. `git push -u origin HEAD` and `gh pr create --draft`. The title is `docs: <what it specifies>`. With a map, the body carries `Closes #<map>`, so the map closes on merge; without one, it closes nothing.
 4. `gh pr checks --watch`: green, `gh pr ready`; red, fix the failure on the spec's branch, push and watch again.
 5. `git checkout main`.
 
