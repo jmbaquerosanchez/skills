@@ -10,18 +10,20 @@ One reviewer tries to **break** what the current branch changes, and you check e
 
 ## Steps
 
-1. **The fixed point.** The commit, branch or tag of the argument; without one, `git fetch origin` and `git merge-base origin/main HEAD`. From there:
+1. **The two ends.** Resolve each to a SHA, which goes literal in every command from here on: `HEAD` moves if somebody commits or switches branch in this checkout while the reviewer works.
+   - `<head>`: `git rev-parse HEAD`.
+   - `<fixed point>`: the commit, branch or tag of the argument; without one, `git fetch origin` and `git merge-base <head> origin/main`.
 
    ```bash
-   git diff <fixed point>...HEAD          # the diff (three dots: against the merge-base)
-   git log <fixed point>..HEAD --oneline  # the commits
+   git diff <fixed point>...<head>          # the diff (three dots: against the merge-base)
+   git log <fixed point>..<head> --oneline  # the commits
    ```
 
-   A fixed point that does not resolve or an empty diff stops here, not inside the subagent. What is under review is what is committed: if `git status --porcelain` shows anything, say that it stays out. Done when both commands give something.
+   An end that does not resolve or an empty diff stops here, not inside the subagent. What is under review is what is committed: if `git status --porcelain` shows anything, say that it stays out. Done when both commands give something.
 2. **The reviewer.** One `general-purpose` subagent with a fresh context window, on your own model (no `model` override): step 3 can discard a false finding, but nothing recovers a bug the reviewer missed. Its prompt is [BRIEF.md](BRIEF.md) whole, since the subagent has no other way to see it, and after it:
-   - The two commands of step 1, literal, and the rule that goes with them: every file is read as it is in `HEAD` (`git show HEAD:<path>`, `git grep -n <pattern> HEAD -- <path>`).
+   - The two commands of step 1, literal, and the rule that goes with them: every file is read as it is in `<head>` (`git show <head>:<path>`, `git grep -n <pattern> <head> -- <path>`).
    - The report in the conversation's language per the "Languages" table of AGENTS.md, or the one you are speaking if there is no table.
 
    Nothing else goes in: no ticket, no spec and no account of what the change is for, because a reviewer that knows what was asked for takes it for right. Done when it has returned its report.
-3. **The check.** Each finding is a claim until you have followed it in the code. Check it as the fact check of [jmb-review-pr](../jmb-review-pr/SKILL.md) does in its last step, against `HEAD` and with the labels that apply to Adversarial: `false`, `before the branch`, `no defect` and `trigger does not hold`. Done when every finding has been checked in the four ways.
-4. **The report**, in the terminal: the reviewer's, as it came, and below it one line per finding that needs a note, with its label and the proof, or one that says none does. What to do about it is the human's call. Done when both are on screen.
+3. **The check.** Each finding is a claim until you have followed it in the code. Check it as the fact check of [jmb-review-pr](../jmb-review-pr/SKILL.md) does in its last step, against `<head>` and with the labels that apply to Adversarial: `false`, `before the branch`, `no defect` and `trigger does not hold`. Done when every finding has been checked in the four ways.
+4. **The report**, in the terminal: the range reviewed, `<fixed point>..<head>`, the reviewer's report as it came, and below it one line per finding that needs a note, with its label and the proof, or one that says none does. What to do about it is the human's call. Done when all of it is on screen.
